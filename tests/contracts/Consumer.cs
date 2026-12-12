@@ -30,8 +30,10 @@ public static class Compatibility {
         IQuery query = factory.CreateQuery("pg");
         var command = new Command("select * from app.read_orders()", CommandType: CommandType.Text);
         _ = query.Get(command, row => row.GetInt32(0));
-        string? result = await query.GetOneAsync(command, row => row.GetString(0), ct);
-        _ = result;
+        SingleResult<string> result = await query.GetOneAsync(command, row => row.GetString(0), ct);
+        _ = result.HasRow;
+        SingleResult<int> number = query.GetOne(command, row => row.GetInt32(0));
+        _ = number.Value;
     }
 
     public static T Parameters<T>() where T : ParameterCollection, new() => new T {

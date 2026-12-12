@@ -16,7 +16,7 @@ jobs:
           set -euo pipefail
           [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
           echo "Testing $HEAD_SHA"
-          for file in Proposal.cs Consumer.cs Invalid.cs check.sh; do
+          for file in Proposal.cs Consumer.cs Invalid.cs Semantics.cs check.sh; do
             curl -fsS --retry 2 --max-time 30 --proto '=https' \
               "https://raw.githubusercontent.com/Azesp/data-access/$HEAD_SHA/tests/contracts/$file" -o "$file"
           done
