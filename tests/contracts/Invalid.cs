@@ -1,6 +1,12 @@
 using Azesp.Data.Abstractions;
 
 public static class Invalid {
+    public static void InvalidResult() {
+        _ = new SingleResult<int>(false, 42);
+        _ = SingleResult<int>.Absent with { Value = 42 };
+        _ = SingleResult<int>.Present(null);
+    }
+
     public static void MissingToken(IDataSource source) {
         _ = source.OpenSessionAsync();
     }

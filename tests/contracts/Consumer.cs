@@ -34,6 +34,15 @@ public static class Compatibility {
         _ = result.HasRow;
         SingleResult<int> number = query.GetOne(command, row => row.GetInt32(0));
         _ = number.Value;
+        SingleResult<int?> nullable = query.GetOne<int?>(command,
+            row => row.IsDBNull(0) ? null : row.GetInt32(0));
+        _ = nullable is { HasRow: true, Value: null };
+    }
+
+    public static ParameterCollection Named(IParameterCollectionFactory factory) {
+        var inputs = factory.Create();
+        inputs.Add(new Parameter("name", DbType.String, null, Size: 64));
+        return inputs;
     }
 
     public static T Parameters<T>() where T : ParameterCollection, new() => new T {
