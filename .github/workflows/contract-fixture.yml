@@ -1,0 +1,29 @@
+name: Isolated contract fixture
+on:
+  pull_request:
+    paths: ['tests/contracts/**', '.github/workflows/contract-fixture.yml']
+permissions: {}
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Compile public fixture at the reviewed head without package restore
+        shell: bash
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          echo "Testing $HEAD_SHA"
+          for file in Proposal.cs Consumer.cs Invalid.cs check.sh; do
+            curl -fsS --retry 2 --max-time 30 --proto '=https' \
+              "https://raw.githubusercontent.com/Azesp/data-access/$HEAD_SHA/tests/contracts/$file" -o "$file"
+          done
+          sdk=$(mktemp -d "$RUNNER_TEMP/r03.XXXXXXXX")
+          curl -fsSL --retry 2 --max-time 120 --proto '=https' --proto-redir '=https' \
+            https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz \
+            -o "$sdk/sdk.tar.gz"
+          echo "04194d97c08e371b9a91fa0617ad23dc6b228d3f7c776201c01af1433d569f95f3f30c88c6617c3bbc70f54eb8b4c4333a8b02bdb3ec80fb684dce54e2a37da5  $sdk/sdk.tar.gz" | sha512sum --check
+          tar -xzf "$sdk/sdk.tar.gz" -C "$sdk"
+          bash check.sh "$sdk"
