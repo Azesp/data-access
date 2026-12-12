@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Drop host MSBuild, NuGet, profiler and startup-hook settings before any SDK call.
+if [[ $# == 1 ]]; then
+  exec env -i PATH=/usr/bin:/bin /bin/bash "$0" --isolated "$1"
+fi
+[[ $# == 2 && $1 == --isolated ]]
+shift
 archive=$(realpath "${1:?provide .NET SDK archive}")
 src=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
@@ -11,6 +17,11 @@ mkdir "$sdk" empty
 cp "$archive" sdk.tar.gz
 echo "04194d97c08e371b9a91fa0617ad23dc6b228d3f7c776201c01af1433d569f95f3f30c88c6617c3bbc70f54eb8b4c4333a8b02bdb3ec80fb684dce54e2a37da5  sdk.tar.gz" | sha512sum --check
 tar -xzf sdk.tar.gz -C "$sdk"
+(cd "$sdk" && sha256sum -c <<'HASHES'
+cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310  LICENSE.txt
+a23b002c46aefb09cc66525318ccb6db0023f1cee96c35918a13bdb0242b6896  ThirdPartyNotices.txt
+HASHES
+)
 export DOTNET_ROOT="$sdk" NUGET_PACKAGES="$work/cache" DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=1
 refs=()
 for dll in "$sdk"/packs/Microsoft.NETCore.App.Ref/10.0.16/ref/net10.0/*.dll; do
@@ -70,6 +81,35 @@ grep -q 'error CS1503:.*double' errors
 grep -q "error CS1729:.*SingleResult" errors
 grep -q "error CS0200:.*Value" errors
 grep -q "error CS1503:.*null" errors
-compile -target:exe -reference:Proposal.dll -reference:Consumer.dll -out:Semantics.dll "$src/Semantics.cs"
-cp "$sdk/sdk/10.0.405/Roslyn/bincore/csc.runtimeconfig.json" Semantics.runtimeconfig.json
-"$sdk/dotnet" Semantics.dll
+# Independent NuGet restore. Do not copy the extracted assembly into the consumer.
+mkdir consumer
+cd consumer
+cp "$src"/{Consumer,Semantics}.cs .
+cat > Consumer.csproj <<'XML'
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Fixture.ContractProbe" Version="[0.0.1-local]" />
+  </ItemGroup>
+</Project>
+XML
+echo '<configuration><packageSources><clear/><add key="fixture" value="../out"/></packageSources></configuration>' > NuGet.Config
+export NUGET_PACKAGES="$work/consumer-cache"
+"$sdk/dotnet" restore --configfile NuGet.Config
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+assets = json.loads(Path("obj/project.assets.json").read_text())
+if list(assets["libraries"]) != ["Fixture.ContractProbe/0.0.1-local"]:
+    raise ValueError("Unexpected dependency graph")
+if list(assets["project"]["restore"]["sources"]) != [str(Path("../out").resolve())]:
+    raise ValueError("Unexpected package source")
+PYTHON
+"$sdk/dotnet" run --no-restore -c Release
+cmp ../Proposal.dll bin/Release/net10.0/Proposal.dll
