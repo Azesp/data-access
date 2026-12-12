@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Compile public fixture at the reviewed head using an empty source
+      - name: Compile public fixture at the reviewed head with isolated local sources
         shell: bash
         env:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
