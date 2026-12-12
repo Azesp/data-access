@@ -3,4 +3,4 @@ Public knowledge bootstrap verified; product PRs #1 and #2 merged. [Architecture
 
 ## R06 preparation under #11
 
-The [isolated signature fixture](tests/contracts/README.md) checks a separate consumer, three invalid calls and in-memory semantics after #13. API acceptance, M02, provider selection and runtime tests remain open.
+The [isolated signature fixture](tests/contracts/README.md) checks a local packed assembly, six invalid calls and in-memory semantics after #14. API acceptance, M02, provider selection and runtime tests remain open.

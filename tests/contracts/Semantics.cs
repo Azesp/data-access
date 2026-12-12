@@ -9,6 +9,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azesp.Data.Abstractions;
 
+sealed class ArgumentFactory : IParameterCollectionFactory {
+    public ParameterCollection Create() => new Arguments();
+}
+
 sealed class Arguments : ParameterCollection {
     readonly List<Parameter> items = new();
     int Find(string name) => items.FindIndex(p => StringComparer.OrdinalIgnoreCase.Equals(p.Name, name));
@@ -78,13 +82,21 @@ static class Semantics {
         throw new Exception($"Expected {typeof(T).Name}");
     }
     static SingleResult<T> One<T>(params T[] rows) => rows.Length switch {
-        0 => default,
-        1 => new(true, rows[0]),
+        0 => SingleResult<T>.Absent,
+        1 => SingleResult<T>.Present(rows[0]),
         _ => throw new InvalidOperationException()
     };
 
     public static async Task Main() {
-        Check(!One<int>().HasRow && One(0) == new SingleResult<int>(true, 0));
+        Check(One<int>() is { HasRow: false, Value: 0 });
+        Check(One(0) is { HasRow: true, Value: 0 });
+        Check(One<int?>() is { HasRow: false, Value: null });
+        Check(One<int?>((int?)null) is { HasRow: true, Value: null });
+        Check(One<int?>(0) is { HasRow: true, Value: 0 });
+        var factory = new ArgumentFactory();
+        var inputs = Compatibility.Named(factory);
+        Check(inputs["NAME"].Size == 64);
+        Reject<KeyNotFoundException>(() => _ = factory.Create()["name"]);
         Check(One<string?>((string?)null) is { HasRow: true, Value: null });
         Reject<InvalidOperationException>(() => One(0, 0));
 
