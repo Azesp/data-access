@@ -37,13 +37,14 @@ public interface ICommands {
     DataSet GetDataSet(Command command);
     Task<DataSet> GetDataSetAsync(Command command, CancellationToken cancellationToken);
 }
+public readonly record struct SingleResult<T>(bool HasRow, T? Value);
 public interface IQuery : ICommands {
     IReadOnlyList<T> Get<T>(Command command, Func<DbDataReader,T> map);
     Task<IReadOnlyList<T>> GetAsync<T>(Command command, Func<DbDataReader,T> map,
         CancellationToken cancellationToken);
-    T? GetOne<T>(Command command, Func<DbDataReader,T> map) where T : class;
-    Task<T?> GetOneAsync<T>(Command command, Func<DbDataReader,T> map,
-        CancellationToken cancellationToken) where T : class;
+    SingleResult<T> GetOne<T>(Command command, Func<DbDataReader,T> map);
+    Task<SingleResult<T>> GetOneAsync<T>(Command command, Func<DbDataReader,T> map,
+        CancellationToken cancellationToken);
 }
 public interface ISession : IQuery, IDisposable, IAsyncDisposable {
     void Begin(IsolationLevel isolation);

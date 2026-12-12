@@ -28,3 +28,6 @@ test "$(wc -l < errors)" -eq 3
 grep -q 'error CS7036:.*cancellationToken' errors
 grep -q 'error CS1503:.*DbTransaction' errors
 grep -q 'error CS1503:.*double' errors
+compile -target:exe -reference:Proposal.dll -reference:Consumer.dll -out:Semantics.dll "$src/Semantics.cs"
+cp "$sdk/sdk/10.0.405/Roslyn/bincore/csc.runtimeconfig.json" Semantics.runtimeconfig.json
+"$sdk/dotnet" Semantics.dll

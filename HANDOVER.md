@@ -6,4 +6,4 @@ Read [Data Access architecture](https://github.com/Azesp/azesp-governance/blob/m
 
 ## Contract review before implementation
 
-Run the [compile fixture](tests/contracts/README.md) and compare its migration and provider matrix with governance #88. Coordinate with Kiro under #90. Preserve the provider and production gates. No published package or database access is needed for this review.
+Run the [contract fixture](tests/contracts/README.md) and compare its migration and provider matrix with governance #88. Review SingleResult cardinality and ownership doubles before API acceptance. Coordinate with Kiro under #90. Preserve the provider and production gates. No published package or database access is needed for this review.
