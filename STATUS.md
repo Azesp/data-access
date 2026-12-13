@@ -9,3 +9,7 @@ The [isolated signature fixture](tests/contracts/README.md) checks a clean local
 Codex interactive, owner-directed via Azesp/azesp-governance#184 and #90 comment 7666668245. Run the synthetic contract, semantics and consumer assertions from the solution and keep the isolated packed consumer and six compiler rejections. Provider selection, #88 API and Kiro scope remain gated. Verify exact-head CI, both formats and configuration parity before independent acceptance. IDE verification remains pending. No publication or production pin change.
 
 Codex review follow-up for SOL-03 on #11. Recheck current CI and request independent review of the corrected head. See HANDOVER.md.
+
+## SOL-05/06/07 review corrections
+
+Codex interactive, issue #11. Regression coverage updated. Recheck CI and obtain fresh independent review on the new head.
