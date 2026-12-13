@@ -7,3 +7,16 @@ Read [Data Access architecture](https://github.com/Azesp/azesp-governance/blob/m
 ## Contract review before implementation
 
 Run the [contract fixture](tests/contracts/README.md) and compare its migration and provider matrix with governance #88. Check the local-only PackageReference graph, then review SingleResult factories, nullable scalar mapping, parameter creation and ownership doubles before API acceptance. Coordinate with Kiro under #90. Preserve the provider and production gates. No published package or database access is needed for this review.
+
+## Solution rollout (#11)
+Codex interactive, owner-directed via Azesp/azesp-governance#184 and #90 comment 7666668245. Run the synthetic contract, semantics and consumer assertions from the solution and keep the isolated packed consumer and six compiler rejections. Provider selection, #88 API and Kiro scope remain gated. Verify exact-head CI, both formats and configuration parity before independent acceptance. IDE verification remains pending. No publication or production pin change.
+
+## Independent review follow-up (SOL-03)
+
+Inventory every C#, F# and VB project below the solution root, including generated source trees. Only .git, bin and obj directories are ignored. A nested project missing from both files must fail validation. Symlinks are unsupported.
+
+Public same-repository PRs and main pushes only. Fork, unavailable head, private source, incomplete tree, submodule and mismatched archive inputs fail closed. The contents-read token is used only to request the immutable Git tree. The job checks each public archive file against its Git blob ID before running repository code. No privileged target event or fallback to a different revision. The isolated SDK still uses empty or local package sources and retains the independent fixtures.
+
+## SOL-05/06/07 review corrections
+
+Codex interactive, issue #11. Reject unsupported SLNX attributes, nested projects, folder nesting and configuration overrides. Retain explicit Debug and Release Any CPU mappings in SLN and SDK defaults in SLNX. Validate tar inventory, Git object IDs, entry types and executable flags before executing any repository code. Reject unexpected or missing paths and compare the materialized tree. Canonical sources live in Azesp/azesp-governance under scripts/library-solutions. Run python3 scripts/check-solution-copies.py /path/to/sibling-checkouts from governance to detect drift.
