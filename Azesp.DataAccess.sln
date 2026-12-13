@@ -2,6 +2,12 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Azesp.DataAccess.Tests", "tests\contracts\Azesp.DataAccess.Tests.csproj", "{25B172E3-4495-53C0-BF9D-1DF36707FD93}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Azesp.DataAccess", "src\Azesp.DataAccess\Azesp.DataAccess.csproj", "{1C00B81B-A552-5BAC-91B1-9CBB60D9E01E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Catalog.Api", "samples\Catalog.Api\Catalog.Api.csproj", "{DFAE0AA7-F797-5932-8BCC-FB53496A0DBD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Azesp.DataAccess.Smoke", "tests\Azesp.DataAccess.Smoke\Azesp.DataAccess.Smoke.csproj", "{26470DCE-24E3-5576-918C-C5D58C04A18A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +18,17 @@ Global
 		{25B172E3-4495-53C0-BF9D-1DF36707FD93}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{25B172E3-4495-53C0-BF9D-1DF36707FD93}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{25B172E3-4495-53C0-BF9D-1DF36707FD93}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C00B81B-A552-5BAC-91B1-9CBB60D9E01E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C00B81B-A552-5BAC-91B1-9CBB60D9E01E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C00B81B-A552-5BAC-91B1-9CBB60D9E01E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C00B81B-A552-5BAC-91B1-9CBB60D9E01E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DFAE0AA7-F797-5932-8BCC-FB53496A0DBD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DFAE0AA7-F797-5932-8BCC-FB53496A0DBD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DFAE0AA7-F797-5932-8BCC-FB53496A0DBD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DFAE0AA7-F797-5932-8BCC-FB53496A0DBD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26470DCE-24E3-5576-918C-C5D58C04A18A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26470DCE-24E3-5576-918C-C5D58C04A18A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26470DCE-24E3-5576-918C-C5D58C04A18A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26470DCE-24E3-5576-918C-C5D58C04A18A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

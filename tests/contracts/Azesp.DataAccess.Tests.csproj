@@ -9,6 +9,7 @@
     <UseSharedCompilation>false</UseSharedCompilation>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../src/Azesp.DataAccess/SingleResult.cs" Link="SingleResult.cs" />
     <Compile Remove="Invalid.cs" />
   </ItemGroup>
   <!-- Run the dependency-free assertions from dotnet test without a test adapter. -->

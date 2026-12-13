@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="tests/contracts/Azesp.DataAccess.Tests.csproj" />
+  <Project Path="src/Azesp.DataAccess/Azesp.DataAccess.csproj" />
+  <Project Path="samples/Catalog.Api/Catalog.Api.csproj" />
+  <Project Path="tests/Azesp.DataAccess.Smoke/Azesp.DataAccess.Smoke.csproj" />
 </Solution>

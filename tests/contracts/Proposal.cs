@@ -41,16 +41,6 @@ public interface ICommands {
     DataSet GetDataSet(Command command);
     Task<DataSet> GetDataSetAsync(Command command, CancellationToken cancellationToken);
 }
-public readonly record struct SingleResult<T> {
-    public bool HasRow { get; }
-    public T? Value { get; }
-    private SingleResult(T value) {
-        HasRow = true;
-        Value = value;
-    }
-    public static SingleResult<T> Absent => default;
-    public static SingleResult<T> Present(T value) => new(value);
-}
 public interface IQuery : ICommands {
     IReadOnlyList<T> Get<T>(Command command, Func<DbDataReader,T> map);
     Task<IReadOnlyList<T>> GetAsync<T>(Command command, Func<DbDataReader,T> map,
