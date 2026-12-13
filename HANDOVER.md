@@ -10,3 +10,9 @@ Run the [contract fixture](tests/contracts/README.md) and compare its migration 
 
 ## Solution rollout (#11)
 Codex interactive, owner-directed via Azesp/azesp-governance#184 and #90 comment 7666668245. Run the synthetic contract, semantics and consumer assertions from the solution and keep the isolated packed consumer and six compiler rejections. Provider selection, #88 API and Kiro scope remain gated. Verify exact-head CI, both formats and configuration parity before independent acceptance. IDE verification remains pending. No publication or production pin change.
+
+## Independent review follow-up (SOL-03)
+
+Inventory every C#, F# and VB project below the solution root, including generated source trees. Only .git, bin and obj directories are ignored. A nested project missing from both files must fail validation. Symlinks are unsupported.
+
+Public same-repository PRs and main pushes only. Fork, unavailable head, private source, incomplete tree, submodule and mismatched archive inputs fail closed. The contents-read token is used only to request the immutable Git tree. The job checks each public archive file against its Git blob ID before running repository code. No privileged target event or fallback to a different revision. The isolated SDK still uses empty or local package sources and retains the independent fixtures.
