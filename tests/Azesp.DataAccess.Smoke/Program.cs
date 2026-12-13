@@ -26,3 +26,5 @@ try
     throw new Exception("Cancellation ignored");
 }
 catch (OperationCanceledException) { }
+
+await CommandProbe.RunAsync();
