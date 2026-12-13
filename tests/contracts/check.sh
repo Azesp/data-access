@@ -23,6 +23,19 @@ a23b002c46aefb09cc66525318ccb6db0023f1cee96c35918a13bdb0242b6896  ThirdPartyNoti
 HASHES
 )
 export DOTNET_ROOT="$sdk" NUGET_PACKAGES="$work/cache" DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=1
+# Exercise both formats against an empty source before the independent probes.
+(
+  cd "$src/../.."
+  printf '<configuration><packageSources><clear/></packageSources></configuration>' > "$work/offline.config"
+  for solution in Azesp.DataAccess.sln Azesp.DataAccess.slnx; do
+    "$sdk/dotnet" restore "$solution" -m:1 --configfile "$work/offline.config"
+    for configuration in Debug Release; do
+      "$sdk/dotnet" build "$solution" -m:1 -c "$configuration" --no-incremental --no-restore
+      "$sdk/dotnet" test "$solution" -m:1 -c "$configuration" --no-build --no-restore | tee "$work/assertions.log"
+      grep -Fq 'Passed Azesp.DataAccess.Tests assertions' "$work/assertions.log"
+    done
+  done
+)
 refs=()
 for dll in "$sdk"/packs/Microsoft.NETCore.App.Ref/10.0.16/ref/net10.0/*.dll; do
   refs+=("-reference:$dll")
