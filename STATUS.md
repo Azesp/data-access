@@ -1,4 +1,9 @@
 # Status
+
+## Development slice
+
+Read deployed relational data through a loopback catalog API. See README.md. Local .NET 10.0.405 Release builds and assertions passed on both solution formats. The standalone catalog smoke exercises real HTTP without a provider. The earlier four-tool trial used unpublished local prototypes, not Kiro PRs. Independent review pending. No live SQL, licensing or publication acceptance.
+
 Public knowledge bootstrap verified; product PRs #1 and #2 merged. [Architecture knowledge CI](https://github.com/Azesp/data-access/actions/runs/48787981847) passed. Local handover and structural validation installed. No application implementation verified. Next: read HANDOVER.md and live governance acceptance; M01 cold-start and M02 gates remain outstanding.
 
 ## R06 preparation under #11

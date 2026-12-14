@@ -36,6 +36,7 @@ export DOTNET_ROOT="$sdk" NUGET_PACKAGES="$work/cache" DOTNET_CLI_WORKLOAD_UPDAT
     done
   done
 )
+DOTNET_ROOT="$sdk" bash "$src/../../samples/catalog-e2e.sh"
 refs=()
 for dll in "$sdk"/packs/Microsoft.NETCore.App.Ref/10.0.16/ref/net10.0/*.dll; do
   refs+=("-reference:$dll")
@@ -48,7 +49,7 @@ compile() {
 mkdir build
 (
   cd build
-  cp "$src/Proposal.cs" .
+  cp "$src/Proposal.cs" "$src/../../src/Azesp.DataAccess/SingleResult.cs" .
   cat > Proposal.csproj <<'XML'
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
